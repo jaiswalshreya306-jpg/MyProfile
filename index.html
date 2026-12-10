@@ -2,6 +2,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WFMXXNT03G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-WFMXXNT03G');
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b19">
@@ -21,10 +30,6 @@
 </head>
 
 <body>
-
-
-  <!-- SCROLL PROGRESS BAR -->
-<div id="scrollProgress"></div>
 
   <!-- LOADER -->
   <div class="loader" id="loader">
@@ -55,6 +60,12 @@
         <a href="#contact">Contact</a>
       </div>
     </nav>
+
+<button type="button" id="openPalette" class="quick-search-btn">
+    <span>⌕</span> Quick Search
+    <small>Ctrl + K</small>
+</button>
+
   </header>
 
   <main>
@@ -771,7 +782,87 @@
     <a href="#home">Back to Top ↑</a>
   </footer>
 
+
+<!-- QUICK NAVIGATION -->
+<div class="command-palette" id="commandPalette" aria-hidden="true">
+  <div class="command-box">
+    <div class="command-header">
+      <span>Quick Navigation</span>
+      <button type="button" id="closePalette" aria-label="Close">×</button>
+    </div>
+
+    <input
+      type="text"
+      id="commandSearch"
+      placeholder="Search sections..."
+      autocomplete="off"
+      aria-label="Search portfolio sections"
+    >
+
+    <div class="command-results" id="commandResults">
+      <button type="button" data-target="home">Home</button>
+      <button type="button" data-target="about">About</button>
+      <button type="button" data-target="community">Community</button>
+      <button type="button" data-target="education">Education</button>
+      <button type="button" data-target="skills">Skills</button>
+      <button type="button" data-target="tools">Tools</button>
+      <button type="button" data-target="projects">Projects</button>
+      <button type="button" data-target="certificates">Certificates</button>
+      <button type="button" data-target="contact">Contact</button>
+    </div>
+
+    <p>Press ESC to close · Ctrl + K to open</p>
+  </div>
+</div>
+
+
   <script src="script.js"></script>
+
+
+<!-- QUICK NAVIGATION -->
+<div class="command-palette" id="commandPalette" aria-hidden="true">
+
+    <div class="command-box">
+
+        <div class="command-header">
+            <h3>Quick Navigation</h3>
+            <button type="button" id="closePalette">×</button>
+        </div>
+
+        <input
+            type="text"
+            id="commandSearch"
+            placeholder="Search sections..."
+            autocomplete="off"
+        >
+
+        <div class="command-results" id="commandResults">
+
+            <button type="button" data-target="home">Home</button>
+            <button type="button" data-target="about">About</button>
+            <button type="button" data-target="community">Community</button>
+            <button type="button" data-target="education">Education</button>
+            <button type="button" data-target="journey">Journey</button>
+            <button type="button" data-target="skills">Skills</button>
+            <button type="button" data-target="tools">Tools</button>
+            <button type="button" data-target="projects">Projects</button>
+            <button type="button" data-target="github-activity">GitHub Activity</button>
+            <button type="button" data-target="certificates">Certificates</button>
+            <button type="button" data-target="contact">Contact</button>
+
+        </div>
+
+        <p class="command-hint">Press ESC to close · Ctrl + K to open</p>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+  
 
 </body>
 </html>
