@@ -290,3 +290,25 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+
+
+
+
+
+// SCROLL PROGRESS INDICATOR
+window.addEventListener("scroll", () => {
+    const scrollProgress = document.getElementById("scrollProgress");
+
+    if (!scrollProgress) return;
+
+    const scrollTop = window.scrollY;
+    const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollHeight > 0
+        ? scrollTop / scrollHeight
+        : 0;
+
+    scrollProgress.style.transform = `scaleX(${progress})`;
+});
+
