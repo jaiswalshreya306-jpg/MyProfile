@@ -224,3 +224,69 @@ if (contactForm) {
   });
 
 }
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const username = "jaiswalshreya306-jpg";
+
+  const calendar = document.getElementById("github-calendar");
+  const totalElement = document.getElementById("github-total");
+
+  if (!calendar || !totalElement) {
+    console.error("GitHub section elements not found!");
+    return;
+  }
+
+  async function loadContributions() {
+    calendar.textContent = "Loading contributions...";
+
+    try {
+      const response = await fetch(
+        `https://github-contributions-api.jogruber.de/v4/${username}?y=last`
+      );
+
+      if (!response.ok) {
+        throw new Error("API error: " + response.status);
+      }
+
+      const data = await response.json();
+
+      if (!data.contributions) {
+        throw new Error("Contribution data not found");
+      }
+
+      totalElement.textContent =
+        data.total.lastYear.toLocaleString("en-IN");
+
+      calendar.innerHTML = "";
+
+      data.contributions.forEach(day => {
+        const square = document.createElement("div");
+
+        square.className = `github-day level-${day.level}`;
+
+        square.title =
+          `${day.count} contributions on ${day.date}`;
+
+        calendar.appendChild(square);
+      });
+
+    } catch (error) {
+      console.error("GitHub Error:", error);
+      calendar.textContent =
+        "Unable to load contributions. Please try again.";
+      totalElement.textContent = "Unavailable";
+    }
+  }
+
+  loadContributions();
+
+});
+
+
