@@ -3,14 +3,14 @@
 <html lang="en">
 <head>
   <!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WFMXXNT03G"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFMXXNT03G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WFMXXNT03G');
+  </script>
 
-  gtag('config', 'G-WFMXXNT03G');
-</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b19">
@@ -61,11 +61,10 @@
       </div>
     </nav>
 
-<button type="button" id="openPalette" class="quick-search-btn">
-    <span>⌕</span> Quick Search
-    <small>Ctrl + K</small>
-</button>
-
+    <button type="button" id="openPalette" class="quick-search-btn">
+      <span>⌕</span> Quick Search
+      <small>Ctrl + K</small>
+    </button>
   </header>
 
   <main>
@@ -379,6 +378,12 @@
         <div class="skill-card reveal"><i class="devicon-googlecloud-plain colored"></i><span>Google Cloud · Exploring</span></div>
         <div class="skill-card reveal"><i class="fa-solid fa-robot"></i><span>Claude · Exploring</span></div>
 
+        <!-- NEW TOOLS -->
+        <div class="skill-card reveal"><i class="devicon-npm-original-wordmark colored"></i><span>npm</span></div>
+        <div class="skill-card reveal"><i class="devicon-firebase-plain colored"></i><span>Firebase · Exploring</span></div>
+        <div class="skill-card reveal"><i class="devicon-jupyter-plain colored"></i><span>Jupyter Notebook</span></div>
+        <div class="skill-card reveal"><i class="devicon-netlify-plain colored"></i><span>Netlify</span></div>
+
       </div>
     </section>
 
@@ -428,15 +433,13 @@
           </div>
         </article>
 
-        <!-- KIROVA AI - HACKATHON PROJECT(IIID)-->
+        <!-- KIROVA AI - HACKATHON PROJECT (IIIT DELHI) -->
         <article class="project-card reveal">
           <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85" alt="Kirova AI" loading="lazy">
 
           <div class="project-info">
-            <span class="project-type"> HACKATHON PROJECT (IIIT DELHI)</span>
-
+            <span class="project-type">HACKATHON PROJECT (IIIT DELHI)</span>
             <h3>Kirova AI</h3>
-
             <p>An evidence-driven industrial maintenance intelligence platform project.</p>
 
             <a href="https://kirova-ai.vercel.app/" target="_blank" rel="noopener noreferrer">
@@ -487,7 +490,6 @@
 
           <div class="project-info">
             <span class="project-type">INTERACTIVE WEB APPLICATION</span>
-
             <h3>QuizNova – Dynamic GK Quiz</h3>
 
             <p>
@@ -518,6 +520,7 @@
       <div class="github-container">
         <p class="section-subtitle">MY OPEN SOURCE JOURNEY</p>
         <h2>GitHub <span>Contributions</span></h2>
+
         <p class="github-description">
           My coding activity and consistency throughout the year.
         </p>
@@ -527,6 +530,7 @@
             <h3 id="github-total">Loading...</h3>
             <p>Total Contributions</p>
           </div>
+
           <div class="github-stat">
             <h3>365+</h3>
             <p>Days of Activity Tracking</p>
@@ -573,6 +577,7 @@
       <div class="section-heading reveal">
         <p class="eyebrow">MY ACHIEVEMENTS</p>
         <h2>My <span>Certificates</span></h2>
+
         <p class="section-subtitle">
           Learning, participating and growing through new experiences.
         </p>
@@ -701,6 +706,7 @@
       <div class="section-heading reveal">
         <p class="eyebrow">LET'S WORK TOGETHER</p>
         <h2>Let's Create Something <span>Great</span></h2>
+
         <p class="section-subtitle">
           Have an idea or collaboration in mind? I'd love to hear about it.
         </p>
@@ -782,87 +788,43 @@
     <a href="#home">Back to Top ↑</a>
   </footer>
 
-
-<!-- QUICK NAVIGATION -->
-<div class="command-palette" id="commandPalette" aria-hidden="true">
-  <div class="command-box">
-    <div class="command-header">
-      <span>Quick Navigation</span>
-      <button type="button" id="closePalette" aria-label="Close">×</button>
-    </div>
-
-    <input
-      type="text"
-      id="commandSearch"
-      placeholder="Search sections..."
-      autocomplete="off"
-      aria-label="Search portfolio sections"
-    >
-
-    <div class="command-results" id="commandResults">
-      <button type="button" data-target="home">Home</button>
-      <button type="button" data-target="about">About</button>
-      <button type="button" data-target="community">Community</button>
-      <button type="button" data-target="education">Education</button>
-      <button type="button" data-target="skills">Skills</button>
-      <button type="button" data-target="tools">Tools</button>
-      <button type="button" data-target="projects">Projects</button>
-      <button type="button" data-target="certificates">Certificates</button>
-      <button type="button" data-target="contact">Contact</button>
-    </div>
-
-    <p>Press ESC to close · Ctrl + K to open</p>
-  </div>
-</div>
-
-
-  <script src="script.js"></script>
-
-
-<!-- QUICK NAVIGATION -->
-<div class="command-palette" id="commandPalette" aria-hidden="true">
-
+  <!-- QUICK NAVIGATION -->
+  <div class="command-palette" id="commandPalette" aria-hidden="true">
     <div class="command-box">
 
-        <div class="command-header">
-            <h3>Quick Navigation</h3>
-            <button type="button" id="closePalette">×</button>
-        </div>
+      <div class="command-header">
+        <span>Quick Navigation</span>
+        <button type="button" id="closePalette" aria-label="Close">×</button>
+      </div>
 
-        <input
-            type="text"
-            id="commandSearch"
-            placeholder="Search sections..."
-            autocomplete="off"
-        >
+      <input
+        type="text"
+        id="commandSearch"
+        placeholder="Search sections..."
+        autocomplete="off"
+        aria-label="Search portfolio sections"
+      >
 
-        <div class="command-results" id="commandResults">
+      <div class="command-results" id="commandResults">
+        <button type="button" data-target="home">Home</button>
+        <button type="button" data-target="about">About</button>
+        <button type="button" data-target="community">Community</button>
+        <button type="button" data-target="education">Education</button>
+        <button type="button" data-target="journey">Journey</button>
+        <button type="button" data-target="skills">Skills</button>
+        <button type="button" data-target="tools">Tools</button>
+        <button type="button" data-target="projects">Projects</button>
+        <button type="button" data-target="github-activity">GitHub Activity</button>
+        <button type="button" data-target="certificates">Certificates</button>
+        <button type="button" data-target="contact">Contact</button>
+      </div>
 
-            <button type="button" data-target="home">Home</button>
-            <button type="button" data-target="about">About</button>
-            <button type="button" data-target="community">Community</button>
-            <button type="button" data-target="education">Education</button>
-            <button type="button" data-target="journey">Journey</button>
-            <button type="button" data-target="skills">Skills</button>
-            <button type="button" data-target="tools">Tools</button>
-            <button type="button" data-target="projects">Projects</button>
-            <button type="button" data-target="github-activity">GitHub Activity</button>
-            <button type="button" data-target="certificates">Certificates</button>
-            <button type="button" data-target="contact">Contact</button>
-
-        </div>
-
-        <p class="command-hint">Press ESC to close · Ctrl + K to open</p>
+      <p class="command-hint">Press ESC to close · Ctrl + K to open</p>
 
     </div>
+  </div>
 
-</div>
-
-<script src="script.js"></script>
-</body>
-</html>
-
-  
+  <script src="script.js"></script>
 
 </body>
 </html>
