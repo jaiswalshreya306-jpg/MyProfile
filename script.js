@@ -341,3 +341,97 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+
+
+// CUSTOM ANIMATED CURSOR
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Disable custom cursor on touch devices
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+        return;
+    }
+
+    const dot = document.querySelector(".custom-cursor-dot");
+    const ring = document.querySelector(".custom-cursor-ring");
+
+    if (!dot || !ring) return;
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let ringX = 0;
+    let ringY = 0;
+
+    document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        dot.style.left = mouseX + "px";
+        dot.style.top = mouseY + "px";
+    });
+
+    function animateCursor() {
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
+
+        ring.style.left = ringX + "px";
+        ring.style.top = ringY + "px";
+
+        requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+    document.querySelectorAll("a, button, input, textarea, select")
+        .forEach(element => {
+            element.addEventListener("mouseenter", () => {
+                dot.classList.add("cursor-hover");
+                ring.classList.add("cursor-hover");
+            });
+
+            element.addEventListener("mouseleave", () => {
+                dot.classList.remove("cursor-hover");
+                ring.classList.remove("cursor-hover");
+            });
+        });
+});
+
+
+// LIGHT / DARK MODE TOGGLE
+document.addEventListener("DOMContentLoaded", () => {
+    const themeToggle = document.getElementById("themeToggle");
+
+    if (!themeToggle) return;
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+    }
+
+    function updateThemeButton() {
+        const isLight = document.body.classList.contains("light-mode");
+
+        themeToggle.innerHTML = isLight
+            ? '<i class="fa-solid fa-moon"></i><span>Dark Mode</span>'
+            : '<i class="fa-solid fa-sun"></i><span>Light Mode</span>';
+    }
+
+    updateThemeButton();
+
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-mode");
+
+        const isLight = document.body.classList.contains("light-mode");
+
+        localStorage.setItem(
+            "portfolio-theme",
+            isLight ? "light" : "dark"
+        );
+
+        updateThemeButton();
+    });
+});
+
+
+
+
