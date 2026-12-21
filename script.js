@@ -433,5 +433,237 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+// GLOWING CURSOR RING
+
+const cursorGlow = document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove", (e) => {
+    cursorGlow.style.left = e.clientX + "px";
+    cursorGlow.style.top = e.clientY + "px";
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const form = document.getElementById("terminalForm");
+  const input = document.getElementById("terminalInput");
+  const history = document.getElementById("terminalHistory");
+
+  if (!form || !input || !history) return;
+
+  function runCommand(command) {
+
+    const cmd = command.trim().toLowerCase();
+
+    const commands = {
+      help: [
+        "Available Commands:",
+        "about, skills, projects, contact, github, linkedin, clear"
+      ],
+
+      about: [
+        "Hi! I'm Shreya Jaiswal.",
+        "B.Tech CSE student at RKGIT.",
+        "Aspiring Full Stack Developer."
+      ],
+
+      skills: [
+        "HTML, CSS, JavaScript, React",
+        "Java, Python, C, C++",
+        "Git, GitHub, VS Code"
+      ],
+
+      projects: [
+        "QuizNova",
+        "TaxWise",
+        "Kirova AI - Hackathon Project",
+        "Sorting Visualizer",
+        "To-Do List"
+      ],
+
+      contact: [
+        "Email: jaiswalshreya306@gmail.com",
+        "Location: Delhi, India"
+      ],
+
+      github: [
+        "Opening GitHub..."
+      ],
+
+      linkedin: [
+        "Opening LinkedIn..."
+      ]
+    };
+
+    if (cmd === "clear") {
+      history.innerHTML = "";
+      return;
+    }
+
+    const commandLine = document.createElement("p");
+    commandLine.textContent = "shreya@portfolio:~$ " + command;
+    history.appendChild(commandLine);
+
+    if (cmd === "github") {
+      window.open(
+        "https://github.com/jaiswalshreya306-jpg",
+        "_blank"
+      );
+    }
+
+    if (cmd === "linkedin") {
+      window.open(
+        "https://www.linkedin.com/in/shreya-jaiswal-243223421/",
+        "_blank"
+      );
+    }
+
+    const output = commands[cmd] || [
+      'Command not found! Type "help".'
+    ];
+
+    output.forEach(text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      history.appendChild(p);
+    });
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    runCommand(input.value);
+    input.value = "";
+  });
+
+  document.querySelectorAll("[data-terminal-command]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        runCommand(button.dataset.terminalCommand);
+        input.focus();
+      });
+    });
+
+});
+
+
+
+const terminalInput = document.getElementById("terminalInput");
+const terminalHistory = document.getElementById("terminalHistory");
+
+const terminalCommands = {
+  help: [
+    "Available commands:",
+    "about | skills | projects | stack",
+    "game | guess | rps | clear"
+  ],
+
+  about: [
+    "Hello! I'm Shreya Jaiswal.",
+    "B.Tech CSE student at RKGIT.",
+    "Aspiring Full Stack Developer."
+  ],
+
+  skills: [
+    "HTML, CSS, JavaScript, React",
+    "Java, Python, C, C++",
+    "Data Structures and Algorithms"
+  ],
+
+  projects: [
+    "QuizNova",
+    "TaxWise",
+    "Kirova AI - Hackathon Project",
+    "Sorting Visualizer",
+    "To-Do List"
+  ],
+
+  stack: [
+    "Frontend: HTML, CSS, JavaScript, React",
+    "Backend: Learning Node.js",
+    "Tools: Git, GitHub, VS Code"
+  ],
+
+  game: [
+    "Welcome to Mini Games!",
+    "guess = Number guessing game",
+    "rps = Rock Paper Scissors"
+  ],
+
+  guess: [
+    "Guessing game!",
+    "Think of a number between 1 and 10.",
+    "Type guess 5 to make a guess."
+  ],
+
+  rps: [
+    "Rock Paper Scissors!",
+    "Type rps rock, rps paper or rps scissors."
+  ]
+};
+
+function runTerminalCommand(value) {
+  const parts = value.trim().toLowerCase().split(/\s+/);
+  const command = parts[0];
+
+  if (!command) return;
+
+  if (command === "clear") {
+    terminalHistory.innerHTML = "";
+    return;
+  }
+
+  const addLine = text => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    terminalHistory.appendChild(p);
+  };
+
+  addLine("shreya@portfolio:~$ " + value);
+
+  if (command === "guess") {
+    const n = Number(parts[1]);
+    addLine(Number.isInteger(n) && n >= 1 && n <= 10
+      ? (n === 7 ? "Correct! You won!" : "Try again! The number was 7.")
+      : "Usage: guess 1-10");
+  } else if (command === "rps") {
+    const choices = ["rock", "paper", "scissors"];
+    const choice = parts[1];
+
+    if (!choices.includes(choice)) {
+      addLine("Usage: rps rock / paper / scissors");
+    } else {
+      const computer = choices[Math.floor(Math.random() * 3)];
+      const result = choice === computer ? "Draw!" :
+        (choice === "rock" && computer === "scissors") ||
+        (choice === "paper" && computer === "rock") ||
+        (choice === "scissors" && computer === "paper")
+        ? "You win!" : "Computer wins!";
+
+      addLine("Computer: " + computer);
+      addLine(result);
+    }
+  } else if (terminalCommands[command]) {
+    terminalCommands[command].forEach(addLine);
+  } else {
+    addLine('Command not found! Type "help".');
+  }
+
+  terminalInput.scrollIntoView({block: "nearest"});
+}
+
+terminalInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    runTerminalCommand(terminalInput.value);
+    terminalInput.value = "";
+  }
+});
+
+document.querySelectorAll("[data-command]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    runTerminalCommand(btn.dataset.command);
+    terminalInput.focus();
+  });
+});
+
 
 
