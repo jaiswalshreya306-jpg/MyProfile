@@ -3497,3 +3497,47 @@ img {
         padding-bottom: 45px;
     }
 }
+
+
+/* Mobile Responsive Fix */
+@media screen and (max-width: 768px) {
+
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  section {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .service-card,
+  .project-card,
+  .skill-card,
+  .tool-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .profile-orbit {
+    max-width: 100%;
+    margin: auto;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
