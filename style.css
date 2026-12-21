@@ -3540,3 +3540,67 @@ img {
     height: auto;
   }
 }
+
+
+/* FIX MOBILE SIDE CUTTING */
+
+@media (max-width: 600px) {
+
+  html {
+    width: 100%;
+    overflow-x: hidden !important;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+    margin: 0;
+  }
+
+  main,
+  section,
+  .container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .hero,
+  .hero-content,
+  .hero-visual,
+  .about-profile,
+  .contact-layout {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-orbit .badge-left,
+  .hero-orbit .badge-right,
+  .hero-orbit .badge-bottom {
+    left: auto;
+    right: auto;
+  }
+
+  .project-card,
+  .service-card,
+  .certificate-card,
+  .terminal-section,
+  .dev-terminal {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  pre,
+  code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
