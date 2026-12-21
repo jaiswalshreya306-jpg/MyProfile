@@ -3499,45 +3499,109 @@ img {
 }
 
 
-/* Mobile Responsive Fix */
-@media screen and (max-width: 768px) {
+/* FINAL MOBILE LAYOUT FIX */
+
+@media screen and (max-width: 600px) {
 
   html, body {
     width: 100%;
-    overflow-x: hidden;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  section {
-    width: 100%;
     max-width: 100%;
-    padding-left: 16px;
-    padding-right: 16px;
+    overflow-x: clip;
   }
 
-  .container {
+  /* HERO */
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
-    max-width: 100%;
   }
 
-  .service-card,
-  .project-card,
-  .skill-card,
-  .tool-card {
-    width: 100%;
-    max-width: 100%;
+  .hero-content {
+    min-width: 0;
   }
 
-  .profile-orbit {
+  .hero-image {
+    width: min(75vw, 250px);
     max-width: 100%;
     margin: auto;
   }
 
-  img {
+  /* PROFILE ORBIT */
+  .hero-visual {
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-orbit {
+    width: min(75vw, 250px);
     max-width: 100%;
-    height: auto;
+    margin: auto;
+  }
+
+  .hero-orbit .orbit-badge {
+    position: static;
+    display: inline-flex;
+    white-space: normal;
+    margin: 6px 3px;
+    max-width: 100%;
+    font-size: 11px;
+  }
+
+  .hero-badges,
+  .profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  /* SERVICES */
+  .services-grid,
+  .certificates-grid,
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-card,
+  .project-card,
+  .certificate-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* TERMINAL */
+  .terminal-section,
+  .dev-terminal {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .terminal-screen {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* GITHUB */
+  .github-calendar-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .github-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* CONTACT */
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* FOOTER */
+  .footer-top {
+    flex-direction: column;
+    align-items: center;
   }
 }
