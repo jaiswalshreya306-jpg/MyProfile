@@ -3541,3 +3541,154 @@ img {
   }
 }
 
+
+/* =====================================
+   FINAL INTERACTIVE TERMINAL MOBILE FIX
+===================================== */
+
+.terminal-section {
+    width: 100%;
+    max-width: 100%;
+    padding: 45px 16px;
+    overflow: hidden;
+}
+
+.dev-terminal {
+    width: 100%;
+    max-width: 950px;
+    min-width: 0;
+    margin: 25px auto;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.terminal-topbar {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 15px;
+    gap: 10px;
+}
+
+.terminal-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.terminal-screen {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.terminal-welcome {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.terminal-prompt {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+.terminal-prompt input {
+    width: 100%;
+    min-width: 0;
+}
+
+.quick-commands {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.quick-commands button {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* MOBILE */
+@media screen and (max-width: 600px) {
+
+    .terminal-section {
+        padding: 35px 12px;
+    }
+
+    .dev-terminal {
+        width: 100%;
+        margin: 20px auto;
+        border-radius: 12px;
+    }
+
+    .terminal-topbar {
+        height: auto;
+        min-height: 42px;
+        padding: 10px;
+    }
+
+    .terminal-title {
+        font-size: 10px;
+    }
+
+    .terminal-screen {
+        min-height: 220px;
+        padding: 14px 11px;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .terminal-welcome strong {
+        font-size: 12px;
+    }
+
+    .terminal-prompt {
+        font-size: 11px;
+    }
+
+    .quick-commands {
+        gap: 7px;
+    }
+
+    .quick-commands button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+/* SMALL PHONES */
+@media screen and (max-width: 380px) {
+
+    .terminal-section {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .terminal-screen {
+        padding: 12px 9px;
+        font-size: 10px;
+    }
+
+    .terminal-topbar {
+        padding: 9px;
+    }
+
+    .terminal-title {
+        font-size: 9px;
+    }
+
+    .quick-commands button {
+        padding: 7px 8px;
+        font-size: 10px;
+    }
+}
+
+
+
+
