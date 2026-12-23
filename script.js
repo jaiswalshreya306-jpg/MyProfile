@@ -667,3 +667,23 @@ document.querySelectorAll("[data-command]").forEach(btn => {
 
 
 
+
+const dots = document.querySelectorAll(".page-dots .dot");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  document.querySelectorAll("section[id]").forEach(section => {
+    if (window.scrollY >= section.offsetTop - 200) {
+      current = section.id;
+    }
+  });
+
+  dots.forEach(dot => {
+    dot.classList.toggle(
+      "active",
+      dot.getAttribute("href") === "#" + current
+    );
+  });
+});
+
