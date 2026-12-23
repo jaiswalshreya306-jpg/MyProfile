@@ -3888,3 +3888,128 @@ img {
 }
 
 
+
+/* ===== ATTRACTIVE SKILLS SECTION ===== */
+
+.skills-showcase {
+  padding: 80px 6%;
+}
+
+.skills-subtitle {
+  color: var(--muted);
+  margin-top: 12px;
+  text-align: center;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 45px;
+}
+
+.skill-category {
+  background: linear-gradient(145deg, #211630, #151020);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 18px;
+  padding: 25px;
+  transition: all 0.3s ease;
+  min-width: 0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.skill-category:hover {
+  transform: translateY(-6px);
+  border-color: #a78bfa;
+  box-shadow: 0 12px 30px rgba(167, 139, 250, 0.15);
+}
+
+.skill-category h3 {
+  color: #f0a6ca;
+  font-size: 19px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skill-category h3 i {
+  color: #a78bfa;
+  font-size: 20px;
+}
+
+.skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  background: rgba(167, 139, 250, 0.09);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 10px;
+  color: #eee5ff;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+.skill-item i {
+  font-size: 21px;
+}
+
+.skill-item:hover {
+  background: rgba(167, 139, 250, 0.2);
+  border-color: #c4b5fd;
+  transform: translateY(-3px);
+}
+
+.skill-item small {
+  color: #f0a6ca;
+  font-size: 10px;
+  border: 1px solid rgba(240, 166, 202, 0.35);
+  border-radius: 20px;
+  padding: 3px 6px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+  .skills-showcase {
+    padding: 55px 5%;
+  }
+
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+  }
+
+  .skill-category {
+    padding: 19px;
+  }
+
+  .skill-category h3 {
+    font-size: 17px;
+  }
+
+  .skill-item {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .skill-items {
+    gap: 8px;
+  }
+
+  .skill-item {
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+
