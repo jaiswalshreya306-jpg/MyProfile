@@ -3542,6 +3542,7 @@ img {
 }
 
 
+
 /* =====================================
    FINAL INTERACTIVE TERMINAL MOBILE FIX
 ===================================== */
@@ -3690,5 +3691,200 @@ img {
 }
 
 
+.page-dots {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  z-index: 9999;
+}
+
+.page-dots .dot {
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border-radius: 50%;
+  display: block;
+  transition: 0.3s ease;
+}
+
+.page-dots .dot.active {
+  background: #a78bfa;
+  transform: scale(1.5);
+  box-shadow: 0 0 12px #a78bfa;
+}
+
+.page-dots .dot:hover {
+  transform: scale(1.7);
+}
+
+@media(max-width: 600px) {
+  .page-dots {
+    right: 8px;
+  }
+}
+
+/* REMOVE CURSOR GLOW SHADOW */
+
+.cursor-glow {
+    display: none !important;
+}
+
+
+/* ==========================================
+   MODERN TECH STACK SECTION
+========================================== */
+
+.tech-stack-section {
+    width: 100%;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.tech-stack-section .section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tech-stack-section .eyebrow {
+    color: #a78bfa;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.tech-stack-section .section-heading h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    color: #ffffff;
+}
+
+.tech-stack-section .section-heading h2 span {
+    color: #f0a6ca;
+    font-style: italic;
+}
+
+/* GRID */
+
+.tech-stack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    margin-top: 35px;
+}
+
+/* CARDS */
+
+.tech-card {
+    min-width: 0;
+    padding: 27px;
+    background: linear-gradient(
+        135deg,
+        rgba(30, 45, 95, 0.88),
+        rgba(20, 18, 48, 0.96)
+    );
+    border: 1px solid rgba(100, 170, 255, 0.3);
+    border-radius: 20px;
+    transition: all 0.35s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.15);
+}
+
+/* CARD HEADING */
+
+.tech-card h3 {
+    color: #38bdf8;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* TECHNOLOGY BADGES */
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tech-tags span {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 15px;
+    border-radius: 30px;
+    color: #e5e7eb;
+    font-size: 13px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    transition: all 0.3s ease;
+}
+
+.tech-tags span:hover {
+    background: rgba(56, 189, 248, 0.25);
+    border-color: #38bdf8;
+    transform: translateY(-3px);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .tech-stack-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .tech-stack-section {
+        padding: 45px 0;
+    }
+
+    .tech-stack-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tech-card {
+        padding: 21px 17px;
+    }
+
+    .tech-card h3 {
+        font-size: 15px;
+    }
+
+    .tech-tags {
+        gap: 9px;
+    }
+
+    .tech-tags span {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}
+
+.quick-commands {
+    background: #171027 !important;
+}
+
+.quick-commands button {
+    background: #302044 !important;
+    color: white !important;
+}
+
+.quick-commands p {
+    color: white !important;
+}
 
 
